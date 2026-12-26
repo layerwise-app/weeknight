@@ -1,53 +1,22 @@
-import {
-  ErrorComponent,
-  Link,
-  rootRouteId,
-  useMatch,
-  useRouter,
-} from '@tanstack/react-router'
-import type { ErrorComponentProps } from '@tanstack/react-router'
+import { useEffect } from 'react';
+import { Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { Button } from '~/components/ui/button';
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
-  const router = useRouter()
-  const isRoot = useMatch({
-    strict: false,
-    select: (state) => state.id === rootRouteId,
-  })
-
-  console.error(error)
-
+  const router = useRouter();
+  useEffect(() => console.error(error), [error]);
   return (
-    <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
-      <ErrorComponent error={error} />
-      <div className="flex gap-2 items-center flex-wrap">
-        <button
-          onClick={() => {
-            router.invalidate()
-          }}
-          className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-        >
-          Try Again
-        </button>
-        {isRoot ? (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-          >
-            Home
-          </Link>
-        ) : (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-            onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
-            }}
-          >
-            Go Back
-          </Link>
-        )}
+    <main className='page grid min-h-svh content-center justify-items-start gap-6 py-16'>
+      <h1 className='max-w-3xl text-5xl md:text-7xl'>Something boiled over</h1>
+      <p className='max-w-xl text-xl'>This page couldn’t open. Your recipes, plan, and list are safe where they were.</p>
+      <div className='flex flex-wrap gap-3'>
+        <Button size='big' onClick={() => void router.invalidate()}>
+          Try again
+        </Button>
+        <Link to='/' className='btn btn-big' reloadDocument>
+          Go to this week
+        </Link>
       </div>
-    </div>
-  )
+    </main>
+  );
 }

@@ -1,47 +1,22 @@
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { Toaster as Sonner } from 'sonner';
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
+/** Short news at the edge of the page, always with a way back when there is one. */
+export function Toaster() {
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
+      position='bottom-left'
+      offset={{ bottom: 24, left: 24 }}
+      mobileOffset={{ bottom: 88 }}
       toastOptions={{
+        unstyled: true,
         classNames: {
-          toast: "cn-toast",
-        },
+          toast: 'flex w-full items-center justify-between gap-4 border-l-[8px] border-parsley bg-ink px-4 py-3 text-on font-sans',
+          error: '!border-tomato',
+          title: 'font-semibold leading-snug',
+          description: 'text-on',
+          actionButton: 'min-h-11 shrink-0 border-2 border-on px-3 font-semibold'
+        }
       }}
-      {...props}
     />
-  )
+  );
 }
-
-export { Toaster }

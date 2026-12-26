@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Weeknight">
+  <!-- An enamel square with a cobalt rim. The sun goes down into the bowl: it's time for dinner. -->
+  <rect width="1024" height="1024" fill="#16389c"/>
+  <rect x="80" y="80" width="864" height="864" fill="#fff"/>
+  <circle cx="512" cy="468" r="212" fill="#c92f17"/>
+  <path d="M168 468H856V500A344 332 0 0 1 640 806V848H384V806A344 332 0 0 1 168 500Z" fill="#16389c"/>
+  <path d="M190 552H834A344 332 0 0 1 820 600H204A344 332 0 0 1 190 552Z" fill="#fff"/>
+</svg>

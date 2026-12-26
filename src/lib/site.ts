@@ -1,5 +1,7 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getRequestUrl } from '@tanstack/react-start/server';
+import { sampleRecipes } from '~/kitchen/sample';
+import { config } from '~/weeknight.config';
 
 type Site = {
   name: string;
@@ -23,16 +25,16 @@ type Site = {
 
 /** What search engines and link previews read about this site. */
 export const site: Site = {
-  name: 'My App',
-  description: 'Built with Layerwise',
+  name: config.name,
+  description: config.description,
   url: '',
-  image: '',
-  imageAlt: '',
+  image: '/og-image.jpg',
+  imageAlt: 'A golden pot pie in a blue-rimmed enamel dish, beside the name Weeknight',
   googleSiteVerification: ''
 };
 
 /** Public pages in `/sitemap.xml`. Add every page search engines should find. */
-export const sitemapPaths: string[] = ['/'];
+export const sitemapPaths: string[] = ['/', '/recipes', '/list', ...sampleRecipes.map((r) => `/recipes/${r.id}`)];
 
 const requestOrigin = createIsomorphicFn()
   .server(() => getRequestUrl().origin)

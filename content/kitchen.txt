@@ -1,0 +1,25 @@
+# The sample household. Ratings are 1 to 5, in the order the people are listed.
+
+People: Dana, Theo, Ro
+
+Ratings
+red-lentil-soup 5 4 4
+butter-chicken 5 5 5
+tofu-cabbage-stir-fry 4 4 3
+spaghetti-meat-sauce 4 5 5
+slow-lamb-shoulder 4 5 3
+strawberry-pancakes 4 4 5
+chorizo-kale 5 4 2
+fish-cakes 4 3 4
+lasagna 5 5 5
+green-curry-broccoli-soup 4 4 2
+white-chicken-chili 4 5 4
+lemon-tart 5 5 4
+
+Notes, each dated the last time the dish was cooked in plan.txt
+slow-lamb-shoulder Theo: Took 20 minutes longer than it said. Our oven runs cool.
+butter-chicken Dana: Used half the cream. Still good. Next time all of it.
+lasagna Theo: 3 layers fit our dish, not 4.
+chorizo-kale Dana: Ro ate the almonds and nothing else.
+red-lentil-soup Dana: 6 cloves of garlic. Correct.
+spaghetti-meat-sauce Ro: more cheese

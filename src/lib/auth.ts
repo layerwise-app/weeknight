@@ -29,7 +29,12 @@ export const auth = betterAuth({
       otpLength: 6,
       expiresIn: 300,
       allowedAttempts: 3,
+      // Signing in is by email and password; codes only confirm an address or
+      // reset a password.
+      disableSignUp: true,
+      sendVerificationOnSignUp: true,
       async sendVerificationOTP({ email, otp, type }) {
+        if (type === 'sign-in') return;
         await sendAuthEmail({
           email,
           otp,

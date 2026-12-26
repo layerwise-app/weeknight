@@ -1,0 +1,48 @@
+# The sample household's dinners, week by week. 0 is the week with today in it.
+# day  recipe names from content/recipes, with + between dishes of 1 meal
+# then: cooked (the default for past days), skipped, or moved from another day
+# A line starting with Today is cooked today when the week has nothing to cook
+# then, so the page always opens on a dinner.
+# "leftovers" and "takeout" can stand in for a recipe. Days left out are empty.
+
+Today chicken-leek-pot-pies
+
+Week -3
+Mon tofu-cabbage-stir-fry
+Tue red-lentil-soup
+Wed spaghetti-meat-sauce
+Thu leftovers spaghetti-meat-sauce
+Fri takeout Pho from Lyndale Avenue
+Sat strawberry-pancakes
+Sun red-chicken + hasselback-potatoes
+
+Week -2
+Mon carrot-soup
+Tue chicken-snow-peas
+Wed baked-eggs-spinach skipped
+Thu baked-eggs-spinach moved from Wed
+Fri chicken-chopped-salad
+Sat takeout Pizza
+Sun lasagna + lemon-tart
+
+Week -1
+Mon leftovers lasagna
+Tue chorizo-kale
+Wed green-curry-broccoli-soup
+Thu potato-ham-salad moved from Tue
+Fri takeout Thai, extra spring rolls
+Sat butter-chicken
+Sun slow-lamb-shoulder
+
+Week 0
+Mon red-lentil-soup
+Tue tofu-cabbage-stir-fry
+Wed white-chicken-chili
+Thu fish-cakes
+Fri takeout Tacos from the truck
+Sun roast-chicken + hasselback-potatoes + roasted-carrots
+
+Week 1
+Mon leftovers roast-chicken
+Tue bean-minestrone
+Thu beef-and-broccoli
